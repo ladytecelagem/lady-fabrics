@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { LayoutDashboard, Layers, BookOpen, Newspaper, TrendingUp, Building2, Image, Settings, Users, LogOut, Compass, Frame } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { createClient } from "@/lib/supabase/client";
+import { Logo } from "@/components/site/logo";
 
 const items = [
   { href: "/admin", icon: LayoutDashboard, label: "Dashboard" },
@@ -30,7 +31,7 @@ export function AdminSidebar({ email, role }: { email: string; role: string }) {
   return (
     <aside className="border-r border-ink/10 h-screen sticky top-0 flex flex-col">
       <div className="px-6 py-6 border-b border-ink/10">
-        <Link href="/admin" className="text-display text-xl">Lady·Fabrics</Link>
+        <Link href="/admin" aria-label="Lady Fabrics"><Logo height={16} /></Link>
         <p className="text-[10px] uppercase tracking-widest text-stone mt-1">Admin</p>
       </div>
 

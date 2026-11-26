@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils/cn";
 import { nav } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "./locale-switcher";
+import { Logo } from "./logo";
 
 export function Navbar() {
   const t = useTranslations("nav");
@@ -26,7 +27,9 @@ export function Navbar() {
       scrolled ? "glass border-b border-ink/5" : "bg-transparent"
     )}>
       <div className="container-x flex items-center h-20">
-        <Link href="/" className="text-display text-2xl tracking-tight mr-16 xl:mr-24">Lady<span className="text-stone">·</span>Fabrics</Link>
+        <Link href="/" aria-label="Lady Fabrics" className="mr-16 xl:mr-24 shrink-0">
+          <Logo height={20} />
+        </Link>
 
         <nav className="hidden lg:flex items-center gap-6">
           {nav.map(item => (
@@ -53,7 +56,9 @@ export function Navbar() {
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 bg-paper z-50 lg:hidden">
             <div className="container-x h-20 flex items-center justify-between">
-              <Link href="/" onClick={() => setOpen(false)} className="text-display text-2xl">Lady·Fabrics</Link>
+              <Link href="/" aria-label="Lady Fabrics" onClick={() => setOpen(false)}>
+                <Logo height={20} />
+              </Link>
               <button onClick={() => setOpen(false)} aria-label="Close"><X className="w-6 h-6" /></button>
             </div>
             <nav className="container-x mt-12 flex flex-col gap-6">

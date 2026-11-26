@@ -5,6 +5,7 @@ import { useState } from "react";
 import { nav } from "@/lib/config";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { Logo } from "./logo";
 
 export function Footer() {
   const t = useTranslations();
@@ -28,7 +29,7 @@ export function Footer() {
     <footer className="mt-32 border-t border-ink/10 bg-bone">
       <div className="container-x py-20 grid lg:grid-cols-4 gap-12">
         <div className="lg:col-span-2">
-          <div className="text-display text-3xl mb-6">Lady<span className="text-stone">·</span>Fabrics</div>
+          <div className="mb-6"><Logo height={26} /></div>
           <p className="text-sm text-stone max-w-md mb-8">Architectural textile intelligence for the world's most considered interiors.</p>
           <form onSubmit={submit} className="max-w-md">
             <p className="text-xs uppercase tracking-widest mb-2">{t("footer.newsletter")}</p>

@@ -20,8 +20,8 @@ const config: Config = {
         graphite: "#2a2a28",
       },
       fontFamily: {
-        display: ['"Editorial New"', '"Cormorant Garamond"', "Georgia", "serif"],
-        sans: ["Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", '"Futura"', '"Jost"', "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono"', "monospace"],
       },
       maxWidth: {

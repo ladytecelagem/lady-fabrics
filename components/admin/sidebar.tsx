@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Layers, BookOpen, Newspaper, TrendingUp, Building2, Image, Settings, Users, LogOut, Compass, Frame } from "lucide-react";
+import { LayoutDashboard, Layers, BookOpen, Newspaper, TrendingUp, Building2, Image, Settings, Users, LogOut, Compass, Frame, Menu } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import { createClient } from "@/lib/supabase/client";
 import { Logo } from "@/components/site/logo";
@@ -15,6 +15,7 @@ const items = [
   { href: "/admin/news", icon: Newspaper, label: "News" },
   { href: "/admin/trends", icon: TrendingUp, label: "Trends" },
   { href: "/admin/media", icon: Image, label: "Media" },
+  { href: "/admin/menus", icon: Menu, label: "Menus" },
   { href: "/admin/seo", icon: Compass, label: "SEO" },
   { href: "/admin/users", icon: Users, label: "Users" },
   { href: "/admin/settings", icon: Settings, label: "Settings" },
@@ -46,10 +47,6 @@ export function AdminSidebar({ email, role }: { email: string; role: string }) {
             </Link>
           );
         })}
-        <a href="/studio" target="_blank" rel="noopener"
-          className="flex items-center gap-3 px-3 py-2 rounded text-sm text-ink/70 hover:bg-ink/5 transition-colors">
-          <Layers className="w-4 h-4" />Open Sanity Studio ↗
-        </a>
       </nav>
 
       <div className="px-3 py-4 border-t border-ink/10 text-xs">

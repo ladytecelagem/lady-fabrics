@@ -5,13 +5,15 @@ import { useTranslations } from "next-intl";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import { nav } from "@/lib/config";
 import { Button } from "@/components/ui/button";
 import { LocaleSwitcher } from "./locale-switcher";
 import { Logo } from "./logo";
 
-export function Navbar() {
+type NavItem = { key: string; href: string; label: string | null };
+
+export function Navbar({ items }: { items: NavItem[] }) {
   const t = useTranslations("nav");
+  const label = (i: NavItem) => (t.has(i.key) ? t(i.key) : (i.label || i.key));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -32,10 +34,10 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-6">
-          {nav.map(item => (
+          {items.map(item => (
             <Link key={item.href} href={item.href}
               className="text-[11px] uppercase tracking-widest text-ink/70 hover:text-ink transition-colors">
-              {t(item.key)}
+              {label(item)}
             </Link>
           ))}
         </nav>
@@ -62,9 +64,9 @@ export function Navbar() {
               <button onClick={() => setOpen(false)} aria-label="Close"><X className="w-6 h-6" /></button>
             </div>
             <nav className="container-x mt-12 flex flex-col gap-6">
-              {nav.map(item => (
+              {items.map(item => (
                 <Link key={item.href} href={item.href} onClick={() => setOpen(false)}
-                  className="text-display text-4xl">{t(item.key)}</Link>
+                  className="text-display text-4xl">{label(item)}</Link>
               ))}
               <div className="mt-8"><LocaleSwitcher /></div>
             </nav>

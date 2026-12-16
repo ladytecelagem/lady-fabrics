@@ -2,12 +2,13 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
-import { nav } from "@/lib/config";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Logo } from "./logo";
 
-export function Footer() {
+type NavItem = { key: string; href: string; label: string | null };
+
+export function Footer({ items }: { items: NavItem[] }) {
   const t = useTranslations();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle"|"loading"|"ok"|"err">("idle");
@@ -46,7 +47,7 @@ export function Footer() {
         <div>
           <p className="text-xs uppercase tracking-widest mb-4">Navigate</p>
           <ul className="space-y-2 text-sm">
-            {nav.map(n => <li key={n.href}><Link href={n.href} className="text-stone hover:text-ink transition-colors">{t(`nav.${n.key}`)}</Link></li>)}
+            {items.map(n => <li key={n.href}><Link href={n.href} className="text-stone hover:text-ink transition-colors">{t.has(`nav.${n.key}`) ? t(`nav.${n.key}`) : (n.label || n.key)}</Link></li>)}
           </ul>
         </div>
 

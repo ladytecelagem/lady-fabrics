@@ -177,3 +177,30 @@ export async function getFabricsByArticle(articleId: string): Promise<Fabric[]> 
     return (data as unknown as Fabric[]) ?? [];
   }, []);
 }
+
+// ---------- NAV ITEMS ----------
+export type NavItem = { id: string; key: string; href: string; label: string | null; enabled: boolean; order: number };
+
+export async function getNavItems(): Promise<NavItem[]> {
+  return safe(async () => {
+    const bid = await brandId();
+    if (!bid) return [];
+    const { data } = await (readClient() as any)
+      .from("nav_items").select("*")
+      .eq("brand_id", bid).eq("enabled", true)
+      .order("order", { ascending: true });
+    return (data as unknown as NavItem[]) ?? [];
+  }, []);
+}
+
+export async function getAllNavItems(): Promise<NavItem[]> {
+  return safe(async () => {
+    const bid = await brandId();
+    if (!bid) return [];
+    const { data } = await (readClient() as any)
+      .from("nav_items").select("*")
+      .eq("brand_id", bid)
+      .order("order", { ascending: true });
+    return (data as unknown as NavItem[]) ?? [];
+  }, []);
+}

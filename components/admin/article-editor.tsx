@@ -5,9 +5,11 @@ import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ImageField, GalleryField } from "@/components/admin/image-field";
+import { ColourManager } from "@/components/admin/colour-manager";
 
 type Row = {
   id: string;
+  enabled?: boolean;
   name?: string;
   slug?: string;
   subtitle?: string | null;
@@ -28,7 +30,7 @@ type Row = {
   og_image_url?: string | null;
 };
 
-type Colour = { id: string; code: string | null; color_name: string | null; thumb_url: string | null; swatch_url: string | null };
+type Colour = { id: string; code: string | null; color_name: string | null; thumb_url: string | null; swatch_url: string | null; in_visualizer?: boolean };
 
 const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <label className="block">
@@ -61,7 +63,7 @@ export function ArticleEditor({
             abrasion: v.abrasion, finish: v.finish, care: v.care,
             applications: v.applications ?? [], certifications: v.certifications ?? [],
             hero_image_url: v.hero_image_url, gallery: v.gallery ?? [],
-            order: Number(v.order ?? 0),
+            order: Number(v.order ?? 0), enabled: v.enabled !== false,
             seo_title: v.seo_title, seo_description: v.seo_description, og_image_url: v.og_image_url,
           },
         }),
@@ -76,14 +78,31 @@ export function ArticleEditor({
 
   return (
     <div className="max-w-3xl space-y-8">
+      <div className="flex items-center gap-3 border border-ink/10 px-4 py-3">
+        <button
+          onClick={() => upd("enabled", v.enabled === false)}
+          aria-label={v.enabled === false ? "Ativar" : "Desativar"}
+          className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
+            v.enabled === false ? "bg-ink/15" : "bg-ink"
+          }`}>
+          <span className={`absolute top-0.5 w-5 h-5 rounded-full bg-paper transition-all ${
+            v.enabled === false ? "left-0.5" : "left-[22px]"
+          }`} />
+        </button>
+        <div>
+          <p className="text-sm">{v.enabled === false ? "Oculto no site" : "Visível no site"}</p>
+          <p className="text-[11px] text-stone">Salve para aplicar.</p>
+        </div>
+      </div>
+
       <div className="grid md:grid-cols-2 gap-6">
         <Field label="Name"><Input value={v.name ?? ""} onChange={e => upd("name", e.target.value)} /></Field>
         <Field label="Slug (fixo)"><Input value={v.slug ?? ""} readOnly className="text-stone" /></Field>
         <Field label="Order"><Input type="number" value={v.order ?? 0} onChange={e => upd("order", e.target.value)} /></Field>
         <Field label="Composition"><Input value={v.composition ?? ""} onChange={e => upd("composition", e.target.value)} placeholder="100% Wool" /></Field>
-        <Field label="Width"><Input value={v.width ?? ""} onChange={e => upd("width", e.target.value)} placeholder="140 cm" /></Field>
-        <Field label="Weight"><Input value={v.weight ?? ""} onChange={e => upd("weight", e.target.value)} placeholder="480 g/m²" /></Field>
-        <Field label="Abrasion"><Input value={v.abrasion ?? ""} onChange={e => upd("abrasion", e.target.value)} placeholder="100,000 Martindale" /></Field>
+        <Field label="Width"><Input value={v.width ?? ""} onChange={e => upd("width", e.target.value)} placeholder="55 in" /></Field>
+        <Field label="Weight"><Input value={v.weight ?? ""} onChange={e => upd("weight", e.target.value)} placeholder="30.2 oz/linear yard" /></Field>
+        <Field label="Abrasion"><Input value={v.abrasion ?? ""} onChange={e => upd("abrasion", e.target.value)} placeholder="100,000 double rubs" /></Field>
         <Field label="Finish"><Input value={v.finish ?? ""} onChange={e => upd("finish", e.target.value)} /></Field>
       </div>
 
@@ -115,19 +134,7 @@ export function ArticleEditor({
       </div>
 
       <div className="border-t border-ink/10 pt-6">
-        <p className="text-xs uppercase tracking-widest text-stone mb-4">Colours ({colours.length}) — gerenciadas na coleção</p>
-        <div className="grid grid-cols-6 sm:grid-cols-10 gap-2">
-          {colours.map(c => (
-            <div key={c.id} title={`${c.code ?? ""} ${c.color_name ?? ""}`}>
-              <div className="aspect-square border border-ink/10 overflow-hidden">
-                {(c.thumb_url || c.swatch_url) &&
-                  /* eslint-disable-next-line @next/next/no-img-element */
-                  <img src={(c.thumb_url || c.swatch_url) as string} alt="" className="w-full h-full object-cover" />}
-              </div>
-              <p className="text-[10px] text-stone text-center mt-1">{c.code}</p>
-            </div>
-          ))}
-        </div>
+        <ColourManager articleId={v.id} initial={colours} />
       </div>
 
       <div className="grid md:grid-cols-2 gap-6 border-t border-ink/10 pt-6">

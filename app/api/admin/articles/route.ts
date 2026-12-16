@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 const COLS = [
   "name", "slug", "subtitle", "description", "composition", "width", "weight",
   "abrasion", "finish", "care", "applications", "certifications",
-  "hero_image_url", "gallery", "order", "collection_id",
+  "hero_image_url", "gallery", "order", "collection_id", "enabled",
   "seo_title", "seo_description", "og_image_url",
 ];
 

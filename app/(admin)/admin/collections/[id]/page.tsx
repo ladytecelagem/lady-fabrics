@@ -24,7 +24,7 @@ export default async function EditCollection({ params }: { params: Promise<{ id:
   let articles: any[] = [];
   if (!isNew) {
     const { data: arts } = await sb.from("fabric_articles")
-      .select("id,name,hero_image_url").eq("collection_id", id)
+      .select("id,name,hero_image_url,enabled").eq("collection_id", id)
       .order("order", { ascending: true }).order("name", { ascending: true });
     const { data: mine } = await sb.from("fabrics")
       .select("article_id,thumb_url,swatch_url").eq("collection_id", id);
@@ -83,8 +83,8 @@ export default async function EditCollection({ params }: { params: Promise<{ id:
                     ? <img src={a.hero_image_url || a.cover} alt="" className="w-full h-full object-cover" />
                     : null}
                 </div>
-                <p className="text-sm mt-2 group-hover:underline">{a.name}</p>
-                <p className="text-[11px] uppercase tracking-widest text-stone">{a.colours} colours</p>
+                <p className={`text-sm mt-2 group-hover:underline ${a.enabled === false ? "text-stone line-through" : ""}`}>{a.name}</p>
+                <p className="text-[11px] uppercase tracking-widest text-stone">{a.enabled === false ? "oculto · " : ""}{a.colours} colours</p>
               </Link>
             ))}
           </div>

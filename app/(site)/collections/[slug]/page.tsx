@@ -43,11 +43,11 @@ export default async function CollectionDetail({ params }: { params: Promise<{ s
 
   const fabrics = await getFabricsByCollection(c.id);
   const articles = await getArticlesByCollection(c.id);
-  const swatchOf = (name: string) => {
-    const f = fabrics.find(x => x.name === name);
+  const colorsOf = (articleId: string) => fabrics.filter((x: any) => x.article_id === articleId);
+  const swatchOf = (articleId: string) => {
+    const f = colorsOf(articleId)[0];
     return f?.thumb_url || f?.swatch_url || null;
   };
-  const colorsOf = (name: string) => fabrics.filter(x => x.name === name);
   const paragraphs = (c.story || "").split("\n\n").filter(Boolean);
 
   const jsonLd = {
@@ -118,30 +118,34 @@ export default async function CollectionDetail({ params }: { params: Promise<{ s
               <p className="text-xs uppercase tracking-widest text-stone">{articles.length} articles</p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-14">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-x-5 gap-y-10">
               {articles.map(a => {
-                const colors = colorsOf(a.name);
-                const cover = a.hero_image_url || swatchOf(a.name);
+                const colors = colorsOf(a.id);
+                const cover = a.hero_image_url || swatchOf(a.id);
                 return (
                   <Link key={a.id} href={`/collections/${slug}/${a.slug}`} className="group block">
-                    <div className="relative aspect-[4/5] bg-wool overflow-hidden mb-4">
+                    <div className="relative aspect-[3/4] bg-wool overflow-hidden mb-3">
                       {cover && (
-                        <Image src={cover} alt={a.name} fill quality={85}
-                          sizes="(max-width:768px) 50vw, (max-width:1024px) 33vw, 25vw"
+                        <Image src={cover} alt={a.name} quality={80}
+                          fill sizes="(max-width:640px) 45vw, (max-width:1024px) 30vw, 16vw"
                           className="object-cover transition-transform duration-700 group-hover:scale-105" />
                       )}
                     </div>
-                    <h3 className="text-display text-2xl leading-tight">{a.name}</h3>
-                    {a.composition && <p className="text-xs uppercase tracking-widest text-stone mt-1">{a.composition}</p>}
-                    <div className="flex items-center gap-1.5 mt-3">
-                      {colors.slice(0, 8).map(f => (
-                        <span key={f.id} title={`${f.code ?? ""} ${f.color_name ?? ""}`}
-                          className="w-3.5 h-3.5 rounded-full border border-ink/15 bg-cover"
-                          style={{ backgroundImage: `url(${f.thumb_url || f.swatch_url})` }} />
-                      ))}
-                      {colors.length > 8 && <span className="text-[10px] text-stone ml-1">+{colors.length - 8}</span>}
-                    </div>
-                    <p className="text-[11px] uppercase tracking-widest text-stone mt-2">{colors.length} colours</p>
+                    <h3 className="text-display text-lg leading-tight">{a.name}</h3>
+                    {a.composition && <p className="text-[10px] uppercase tracking-widest text-stone mt-0.5">{a.composition}</p>}
+                    {colors.length > 0 && (
+                      <>
+                        <div className="flex items-center gap-1 mt-2">
+                          {colors.slice(0, 6).map(f => (
+                            <span key={f.id} title={`${f.code ?? ""} ${f.color_name ?? ""}`}
+                              className="w-3 h-3 rounded-full border border-ink/15 bg-cover"
+                              style={{ backgroundImage: `url(${f.thumb_url || f.swatch_url})` }} />
+                          ))}
+                          {colors.length > 6 && <span className="text-[10px] text-stone ml-0.5">+{colors.length - 6}</span>}
+                        </div>
+                        <p className="text-[10px] uppercase tracking-widest text-stone mt-1.5">{colors.length} colours</p>
+                      </>
+                    )}
                   </Link>
                 );
               })}

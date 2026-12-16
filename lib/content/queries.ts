@@ -150,7 +150,7 @@ export async function getArticlesByCollection(collectionId: string): Promise<Fab
   return safe(async () => {
     const { data } = await (readClient() as any)
       .from("fabric_articles").select("*")
-      .eq("collection_id", collectionId)
+      .eq("collection_id", collectionId).eq("enabled", true)
       .order("order", { ascending: true })
       .order("name", { ascending: true });
     return (data as unknown as FabricArticle[]) ?? [];
@@ -163,7 +163,7 @@ export async function getArticleBySlug(slug: string): Promise<FabricArticle | nu
     if (!bid) return null;
     const { data } = await (readClient() as any)
       .from("fabric_articles").select("*")
-      .eq("brand_id", bid).eq("slug", slug).maybeSingle();
+      .eq("brand_id", bid).eq("slug", slug).eq("enabled", true).maybeSingle();
     return (data as unknown as FabricArticle) ?? null;
   }, null);
 }

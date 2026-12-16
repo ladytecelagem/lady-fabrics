@@ -16,7 +16,7 @@ export default async function EditArticle({ params }: { params: Promise<{ id: st
   if (!a) notFound();
 
   const { data: colours } = await sb.from("fabrics")
-    .select("id,code,color_name,thumb_url,swatch_url").eq("article_id", id).order("code");
+    .select("id,code,color_name,thumb_url,swatch_url,in_visualizer").eq("article_id", id).order("code");
 
   const { data: col } = a.collection_id
     ? await sb.from("collections").select("id,name,slug").eq("id", a.collection_id).maybeSingle()
